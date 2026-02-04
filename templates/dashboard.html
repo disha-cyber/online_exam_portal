@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<h2>Exam Dashboard</h2>
+<h2>Welcome {{ user }}</h2>
 <div class="dashboard">
   {% for p in schedule %}
     <div class="paper-card">
       <h3>Paper {{ p.paper }}</h3>
-      {% if p.active %}
-        <a class="btn" href="/start/{{ p.paper }}">Start Exam</a>
-      {% else %}
+      {% if p.locked %}
         <button class="btn disabled" disabled>Locked</button>
+      {% elif p.done %}
+        <button class="btn disabled" disabled>Completed</button>
+      {% else %}
+        <a class="btn" href="{{ url_for('start_exam', paper=p.paper) }}">Start Exam</a>
       {% endif %}
     </div>
   {% endfor %}
 </div>
+<a href="/logout">Logout</a>
 </body>
 </html>

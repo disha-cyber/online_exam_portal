@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+<title>Exam Paper {{ paper }}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<title>Exam</title>
 <script>
 let timeLeft={{ remaining_time }};
 function startTimer(){
@@ -20,12 +20,10 @@ document.addEventListener("visibilitychange",()=>{
 </script>
 </head>
 <body onload="startTimer()">
-
 <div class="exam-header">
-<h3>Paper {{ session.paper }}</h3>
+<h3>Paper {{ paper }}</h3>
 <div id="timer"></div>
 </div>
-
 <div class="center">
 <div class="card">
 <h3>Question {{ qno+1 }} / {{ total }}</h3>
@@ -52,11 +50,10 @@ document.addEventListener("visibilitychange",()=>{
 
   <div class="palette">
     {% for i in palette %}
-      {% if i|string in session['review'] and session['review'][i|string] %}
-        <a class="review" href="/exam/{{i}}">{{i+1}}</a>
-      {% else %}
-        <a href="/exam/{{i}}">{{i+1}}</a>
-      {% endif %}
+      {% set status='unanswered' %}
+      {% if i|string in session['answers'] %}{% set status='answered' %}{% endif %}
+      {% if i|string in session['review'] and session['review'][i|string] %}{% set status='review' %}{% endif %}
+      <a class="{{status}}" href="{{ url_for('exam', paper=paper, qno=i) }}">{{ i+1 }}</a>
     {% endfor %}
   </div>
 </form>

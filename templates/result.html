@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Result</title>
+</head>
+<body>
+<div class="center">
+<div class="card">
+<h2>Exam Result</h2>
+<p>Score: {{ score }} / {{ total }}</p>
+<a class="btn" href="/dashboard">Back to Dashboard</a>
+</div>
+</div>
+</body>
+</html>

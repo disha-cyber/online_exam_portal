@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Instructions - Paper {{ paper }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Instructions - Paper {{ paper }}</h2>
+<ul>
+  <li>Time: 60 minutes</li>
+  <li>Do not switch tabs (it will be recorded)</li>
+  <li>Click "Start Exam" to begin</li>
+  <li>Navigate between questions using Prev/Next</li>
+  <li>Mark questions for review if unsure</li>
+</ul>
+
+<a href="{{ url_for('start_exam', paper=paper) }}">
+  <button>Start Exam</button>
+</a>
+
+</body>
+</html>

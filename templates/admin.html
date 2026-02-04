@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<form method="post">
+<table border="1">
+<tr><th>Paper</th><th>Time (min)</th><th>Attempts</th></tr>
+{% for i,row in config.iterrows() %}
+<tr>
+<td>{{ row.paper }}</td>
+<td><input name="time_{{i}}" value="{{row.duration_minutes}}"></td>
+<td><input name="attempt_{{i}}" value="{{row.max_attempts}}"></td>
+</tr>
+{% endfor %}
+</table>
+<button>Save</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Exam</title>
+<script>
+let timeLeft={{ remaining_time }};
+function startTimer(){
+    const timer=document.getElementById("timer");
+    setInterval(()=>{
+        if(timeLeft<=0) document.getElementById("examForm").submit();
+        let m=Math.floor(timeLeft/60), s=timeLeft%60;
+        timer.innerText=`⏳ ${m}:${s<10?'0'+s:s}`;
+        timeLeft--;
+    },1000);
+}
+document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) alert("⚠️ Tab switching detected!");
+});
+</script>
+</head>
+<body onload="startTimer()">
+
+<div class="exam-header">
+<h3>Paper {{ session.paper }}</h3>
+<div id="timer"></div>
+</div>
+
+<div class="center">
+<div class="card">
+<h3>Question {{ qno+1 }} / {{ total }}</h3>
+<p>{{ question.question }}</p>
+
+<form method="post" id="examForm">
+  {% for o in ['option1','option2','option3','option4'] %}
+    <label class="option">
+      <input type="radio" name="option" value="{{ question[o] }}"
+      {% if saved_answer==question[o] %}checked{% endif %}>
+      {{ question[o] }}
+    </label>
+  {% endfor %}
+
+  <label>
+    <input type="checkbox" name="review" {% if mark_review %}checked{% endif %}>
+    Mark for Review
+  </label>
+
+  <div class="nav">
+    {% if qno>0 %}<button name="nav" value="prev">⬅ Prev</button>{% endif %}
+    {% if qno<total-1 %}<button name="nav" value="next">Next ➡</button>{% else %}<button>Submit</button>{% endif %}
+  </div>
+
+  <div class="palette">
+    {% for i in palette %}
+      {% if i|string in session['review'] and session['review'][i|string] %}
+        <a class="review" href="/exam/{{i}}">{{i+1}}</a>
+      {% else %}
+        <a href="/exam/{{i}}">{{i+1}}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</form>
+</div>
+</div>
+</body>
+</html>

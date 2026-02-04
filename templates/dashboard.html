@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Dashboard</title>
+</head>
+<body>
+<h2>Exam Dashboard</h2>
+<div class="dashboard">
+  {% for p in schedule %}
+    <div class="paper-card">
+      <h3>Paper {{ p.paper }}</h3>
+      {% if p.active %}
+        <a class="btn" href="/start/{{ p.paper }}">Start Exam</a>
+      {% else %}
+        <button class="btn disabled" disabled>Locked</button>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+</body>
+</html>
